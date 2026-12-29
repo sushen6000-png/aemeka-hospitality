@@ -430,23 +430,25 @@ def become_an_agent():
     <div class="article">
       <h2>Who this is for</h2>
       <ul class="list-check">
-        <li>Clinics and diagnostic centres that see patients who need treatment abroad</li>
+        <li>Clinics and diagnostic centres in source markets that see patients who need treatment abroad</li>
         <li>Medical travel facilitators with a defined territory</li>
         <li>Insurers and third-party administrators with members who travel</li>
         <li>Community organisations and diaspora associations</li>
       </ul>
+      <p>Agents are appointed in source markets only. AEMEKA does not appoint agents inside India, and no Indian hospital, clinic or doctor is paid per patient referred to us.</p>
       <h2>How it works</h2>
       {table(["Step", "What happens"], [
         ["1. Apply", "Tell us your market, the patients you see and how you would refer them."],
         ["2. Verify", "We complete know-your-agent checks: identity, registration where relevant, and references."],
-        ["3. Agreement", "Territory, referral process, data handling and commission terms, in writing."],
+        ["3. Agreement", "Territory, referral process, data handling and the agent's fee, in writing."],
         ["4. Refer", "Cases are submitted with the documents attached, and tracked in one place."],
-        ["5. Settle", "Commission is calculated from settled cases and paid on the agreed cycle."],
+        ["5. Settle", "The agent's fee is calculated from settled cases and paid on the agreed cycle."],
       ], "No agent is appointed without a signed agreement and completed checks.")}
-      {_open("agent", "Commission rates, payment cycles and territory are set in the agreement, not on this page. Ask for the current terms and you will get them in writing before you refer anyone.")}
+      {_open("agent", "Fee rates, payment cycles and territory are set in the agreement, not on this page. Ask for the current terms and you will get them in writing before you refer anyone.")}
       <h2>Rules we do not bend</h2>
       <ul class="list-check">
         <li>No agent collects cash from a patient for treatment. Money goes to the hospital, against a hospital receipt.</li>
+        <li>No Indian hospital, clinic or doctor is paid per patient referred. An agent's fee is paid by AEMEKA for preparing and supporting a case, in the agent's own market.</li>
         <li>No referral involving a paid or unrelated organ donor. Commercial organ sale is a criminal offence in India.</li>
         <li>No patient details shared without the patient's documented consent.</li>
         <li>No poaching: a patient you refer stays with you for that case.</li>
@@ -460,7 +462,7 @@ def become_an_agent():
 {cta_band()}
 """
     return page("become-an-agent.html", "Become an Agent — Referral Partnerships | AEMEKA Hospitality",
-                "Agent and referral agreements with AEMEKA Hospitality: who we appoint, the verification and agreement process, how commission is settled, and the rules we do not bend.",
+                "Agent and referral agreements with AEMEKA Hospitality: source-market agents only, the verification and agreement process, how the agent's fee is settled, and the rules we do not bend.",
                 body, "become-an-agent.html")
 
 

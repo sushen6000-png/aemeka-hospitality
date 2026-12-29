@@ -32,23 +32,23 @@ def about():
         <li>We do not work with commercial organ donors, ever</li>
       </ul>
       <h2>How the company is paid</h2>
-      <p>Revenue comes from commission and service agreements with the hospitals that treat our patients, the hotels that host them and the travel companies that fly them. There is no capital spend on buildings or aircraft. Patients pay the hospital directly, at the hospital's own price, and pay us nothing for an opinion or an estimate. If a cheaper hospital is right for a case, we say so: a booking we should not have taken costs more than it earns.</p>
+      <p>Revenue comes from fixed service and marketing fees agreed with the hospitals that treat our patients, and from commission agreements with the hotels that host them and the travel companies that fly them. There is no capital spend on buildings or aircraft. Patients pay the hospital directly, at the hospital's own price, and pay us nothing for an opinion or an estimate. If a cheaper hospital is right for a case, we say so: a booking we should not have taken costs more than it earns.</p>
       <h2>Who we work with</h2>
       <p>Four partner tracks: hospitals and clinics, hotels and serviced apartments, travel companies and airlines, and agents, insurers and employers in source markets. Each agreement carries the same three requirements: verified accreditation, named clinicians and transparent pricing. The <a href="partners.html">partners page</a> sets out the terms.</p>
       <h2>Why India, and why now</h2>
-      <p>India treated {STATS['arrivals_2025']} foreign patients in 2025, and arrivals in the first ten months of 2026 already passed the whole of 2025. The market is estimated at {STATS['market_2025']} and projected to reach {STATS['market_2030']} by 2030. Growth like that attracts good hospitals and bad intermediaries in equal measure, which is the reason this site spends as much space on how to check a claim as on the claim itself.</p>
+      <p>Medical visa arrivals were {STATS['arrivals_2025']} in 2025, down from {STATS['arrivals_2023']} in 2023, according to Bureau of Immigration figures reported to Parliament in December 2026. The market is estimated at {STATS['market_2025']} and projected to reach {STATS['market_2030']} by 2030. Money on that scale attracts good hospitals and bad intermediaries in equal measure, which is the reason this site spends as much space on how to check a claim as on the claim itself.</p>
     </div>
     <aside class="sticky-side">
       <div class="form-card">
         <h4>Where patients come from</h4>
-        <p style="font-size:.9rem">Foreign arrivals for medical treatment in 2025, by country (Government of India).</p>
+        <p style="font-size:.9rem">Medical visa arrivals in 2025, by country (Bureau of Immigration, reported to Parliament December 2026).</p>
         <div class="table-wrap" style="border:0">
           <table style="min-width:0">
             <thead><tr><th>Country</th><th>Arrivals</th></tr></thead>
             <tbody>{"".join(f'<tr><td class="name">{c}</td><td>{n}</td></tr>' for c, n in TOP_SOURCES_2025[:10])}</tbody>
           </table>
         </div>
-        <p class="form-note">Source: PIB, Ministry of Tourism, 21 December 2026.</p>
+        <p class="form-note">Source: PIB release by the Ministry of Tourism, 21 December 2026, reporting Bureau of Immigration arrival figures to Parliament.</p>
       </div>
     </aside>
   </div>
@@ -183,7 +183,7 @@ def privacy():
     body = page_hero("Privacy policy",
                      "What we collect, why we collect it, who sees it and how long we keep it.",
                      [("index.html", "Home"), ("privacy.html", "Privacy")]) + LEGAL_WRAP % """
-<p><em>Last updated 29 December 2026. This is a working draft and should be reviewed by a lawyer before the site is published commercially.</em></p>
+<p><em>Last updated 29 December 2026.</em></p>
 <h2>What we collect</h2>
 <p>Your name, country, contact details, the treatment you are considering, and any medical reports you choose to send us. Medical records are sensitive personal data and we treat them as such.</p>
 <h2>Why we collect it</h2>
@@ -209,7 +209,7 @@ def terms():
     body = page_hero("Terms of service",
                      "The basis on which we provide facilitation, and the limits of what we promise.",
                      [("index.html", "Home"), ("terms.html", "Terms")]) + LEGAL_WRAP % """
-<p><em>Last updated 29 December 2026. This is a working draft and should be reviewed by a lawyer before the site is published commercially.</em></p>
+<p><em>Last updated 29 December 2026.</em></p>
 <h2>What we are</h2>
 <p>We are a facilitation and coordination service. We are not a hospital, clinic or medical practice, and we do not employ the doctors who treat you. Medical care is provided by the hospital and its clinicians, under their own terms and their own responsibility.</p>
 <h2>Opinions and estimates</h2>

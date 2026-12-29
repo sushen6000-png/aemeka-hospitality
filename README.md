@@ -46,8 +46,9 @@ corporate healthcare, become an agent and the health blog.
 
 ## The commercial model, as the site tells it
 
-- Asset-light: no hospitals, hotels or aircraft owned. Revenue is commission and
-  service fees from partners.
+- Asset-light: no hospitals, hotels or aircraft owned. Revenue is a fixed service or
+  marketing fee from hospitals, and commission from hotels and travel partners. No
+  per-patient payment from a hospital or doctor (NMC conduct rules, 6 October 2026).
 - The patient pays the hospital directly, at the hospital's own price. No mark-up.
 - Four partner tracks: hospitals and clinics; hotels and serviced apartments; travel
   companies and airlines; agents, insurers and employers.
@@ -65,8 +66,9 @@ corporate healthcare, become an agent and the health blog.
    form backend (Formspree, Netlify Forms, or your own endpoint) in `main.js`.
 4. **Photography.** The site uses typography, colour and inline SVG only. Add real
    photographs of hospitals, partner hotels, cities and the team.
-5. **Legal review.** `privacy.html`, `terms.html` and `disclaimer.html` are working
-   drafts, marked as such on the page.
+5. **Legal review.** `privacy.html`, `terms.html` and `disclaimer.html` were drafted here
+   and have not been reviewed by a lawyer. The pages no longer carry a draft notice, so
+   get them reviewed before commercial launch. Keep that note in the repo, not on the site.
 6. **Claims.** Every price, visa rule and accreditation count carries its source on the
    page. Change a number, change the source too.
 
@@ -82,8 +84,10 @@ corporate healthcare, become an agent and the health blog.
 ## Sources behind the content
 
 - **Ministry of Tourism / PIB**, *Promotion of Medical Value Travel*, 21 December 2026 —
-  arrivals by country and visa type 2023–2025, the November 2026 visa overhaul, the
-  Heal in India portal.
+  medical visa arrivals (Bureau of Immigration figures reported to Parliament) by country
+  and visa type 2023–2025, the November 2026 visa overhaul, the Heal in India portal.
+  The arrivals series fell from 6,59,356 in 2023 to 5,07,244 in 2025; it is an arrivals
+  count, not a count of patients treated, and the site must not present it as growth.
 - **PIB**, *Medical and Wellness Tourism in India*, 2 May 2026 — NABH hospital count.
 - **ThePrint**, 26 December 2026 — the sector's known weaknesses.
 - **ETHealthworld** — market size ($8.7 bn in 2025, projected $16.2 bn by 2030).

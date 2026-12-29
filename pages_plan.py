@@ -190,7 +190,8 @@ def hospitals():
   <div class="wrap">
     <div class="section-head"><p class="eyebrow">Examples</p><h2>Hospital groups international patients most often consider</h2>
     <p class="lede">These are well-known multi-specialty groups, listed as a starting point for your own research. Inclusion is not a recommendation, and accreditation status must be checked in the directories above before you rely on it.</p></div>
-    {table(["Group", "Main cities", "Known for"], rows, "Editorial list compiled December 2026. No hospital pays to appear here.")}
+    {table(["Group", "Main cities", "Known for"], rows, "Editorial list compiled December 2026. No hospital pays to appear here, and nothing here is ranked or scored.")}
+    <p class="fine" style="margin-top:1rem;max-width:80ch"><strong>Disclosure.</strong> AEMEKA has or is seeking commercial agreements with hospitals in India, including some named on this page. No hospital pays to appear in this list, but you should know that the company publishing it can be paid by hospitals it names. Check accreditation in the directories above, and get the estimate from the hospital itself.</p>
     <div class="callout"><h4>Smaller cities, same surgeons</h4><p>Many of the best outcomes come from 100–300 bed specialty hospitals in Jaipur, Kochi, Coimbatore and Ahmedabad, where the senior surgeon operates on every case rather than supervising a team. They are often 20–30% cheaper than the metro brands.</p></div>
   </div>
 </section>
@@ -296,7 +297,8 @@ def visa():
         <div><dt>M-3</dt><dd>The patient, for AYUSH treatment</dd></div>
         <div><dt>M-4</dt><dd>The attendant travelling with an M-3 patient</dd></div>
       </dl>
-      <p>The key change for patients: medical visas now carry a <strong>default one-year validity with multiple entries</strong>, replacing the earlier six-month, triple-entry rule. The e-medical visa follows the same terms, and is available to nationals of <strong>171 countries</strong>.</p>
+      <p>The key change for patients: medical visas now carry a <strong>default one-year validity with multiple entries</strong>, replacing the earlier rule of 60 days with triple entry. The e-medical visa follows the same terms, and is available to nationals of <strong>171 countries</strong>.</p>
+      <p><strong>Check the portal before you apply.</strong> The Ministry of Home Affairs said the visa systems were being updated to the new framework by the end of the year, so the form, the fee and the entry rules shown on the official portal can change at short notice. Confirm the current terms on <a href="https://indianvisaonline.gov.in/evisa/tvoa.html" rel="nofollow noopener" target="_blank">indianvisaonline.gov.in</a> before you pay anything, here or anywhere else.</p>
       <p>An attendant visa is issued alongside the patient's visa and runs co-terminus with it. Hospitals usually recommend one attendant for a routine case and two for a transplant or a paediatric patient.</p>
 
       <h2>How to apply</h2>

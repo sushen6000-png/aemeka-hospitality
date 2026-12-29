@@ -26,13 +26,13 @@ def partners():
   <div class="wrap two-col two-col--wide">
     <div class="article">
       <h2>The model, in plain terms</h2>
-      <p>AEMEKA is an asset-light healthcare management company. Revenue comes from commission and service agreements with the hospitals that treat our patients, the hotels that host them and the travel companies that fly them. There is no capital spend on buildings, beds or aircraft, which is why the company can scale across cities and source markets without raising infrastructure money.</p>
-      <p>The patient pays the hospital directly, at the hospital's own price. We are paid by the partner, not by the patient, and we do not mark up a hospital bill. That is the whole of the commercial model, and it is on the website because patients ask, and because partners should know exactly what they are buying.</p>
+      <p>AEMEKA is an asset-light healthcare management company. Revenue comes from fixed service and marketing fees agreed with the hospitals that treat our patients, and from commission agreements with the hotels that host them and the travel companies that fly them. There is no capital spend on buildings, beds or aircraft, which is why the company can scale across cities and source markets without raising infrastructure money.</p>
+      <p>The patient pays the hospital directly, at the hospital's own price. We are paid by the partner, not by the patient, and we do not mark up a hospital bill or take a per-patient fee from a hospital. That is the whole of the commercial model, and it is on the website because patients ask, and because partners should know exactly what they are buying.</p>
       <div class="callout"><h4>What we bring to a partner</h4><p>Documented, pre-qualified cases with the clinical file complete before arrival; a named case manager on our side; predictable volume from defined source markets; and a settlement process that is audited monthly rather than argued over on WhatsApp.</p></div>
       <h2>How an agreement starts</h2>
       <ol>
         <li><strong>Scope.</strong> Which treatments, which cities, which patient groups, which source markets.</li>
-        <li><strong>Commercials.</strong> Commission or service fee, what it is calculated on, when it is settled.</li>
+        <li><strong>Commercials.</strong> A fixed service or marketing fee for hospitals; commission for hotels and travel partners. What it is calculated on, and when it is settled.</li>
         <li><strong>Standards.</strong> Accreditation evidence, the named clinical leads, the complication and complaint route.</li>
         <li><strong>Data.</strong> What patient information moves between us, who holds it, how long it is kept.</li>
         <li><strong>Pilot.</strong> A defined number of cases over 90 days, reviewed against the standards before it scales.</li>
@@ -99,7 +99,7 @@ def platform():
       <p>This is deliberately not a booking engine. Medical travel is a conversation before it is a transaction, and the platform's job is to make the conversation traceable: who has the file, what was quoted, what was approved, what was actually charged, and what happens next.</p>
       <div class="callout"><h4>Status</h4><p>The public website is live. The platform is in design: data model, roles and permissions, then the patient and admin portals first, because they carry the most risk and the most value. Partners and agents follow. No patient data will be stored until the security and consent design is reviewed.</p></div>
       <h2>What changes when the platform is built</h2>
-      <p>Three things, in this order. Records stop living in email. Partners stop asking for status updates. And the company can be audited: every referral, every estimate and every settlement leaves a trail, which is what makes a commission model defensible to a hospital finance team.</p>
+      <p>Three things, in this order. Records stop living in email. Partners stop asking for status updates. And the company can be audited: every referral, every estimate and every settlement leaves a trail, which is what makes a fixed fee defensible to a hospital finance team.</p>
     </div>
     <aside class="sticky-side">
       <div class="form-card">
@@ -126,7 +126,7 @@ def platform():
   <div class="wrap narrow center">
     <p class="eyebrow">For the team</p>
     <h2>Why it is worth building</h2>
-    <p class="lede">A commission model lives or dies on evidence. The platform is how AEMEKA proves, to a hospital and to a patient, that a case arrived complete, was quoted honestly and was settled correctly. That evidence is the product.</p>
+    <p class="lede">A commercial model lives or dies on evidence. The platform is how AEMEKA proves, to a hospital and to a patient, that a case arrived complete, was quoted honestly and was settled correctly. That evidence is the product.</p>
   </div>
 </section>
 {cta_band()}

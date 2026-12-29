@@ -115,7 +115,7 @@ def home():
 
 <section class="stat-band">
   <div class="wrap stat-grid">
-    <div class="stat"><b>{STATS['arrivals_2025']}</b><span>foreign patients treated in India in 2025, per the Ministry of Tourism</span></div>
+    <div class="stat"><b>{STATS['arrivals_2025']}</b><span>medical visa arrivals in 2025, per Bureau of Immigration figures reported to Parliament</span></div>
     <div class="stat"><b>{STATS['nabh']}</b><span>NABH-accredited hospitals, plus a few dozen with JCI accreditation</span></div>
     <div class="stat"><b>{STATS['market_2025']}</b><span>Indian medical travel market in 2025, projected to reach {STATS['market_2030']} by 2030</span></div>
     <div class="stat"><b>1 year</b><span>medical visa validity, multiple entry, since November 2026</span></div>
@@ -219,7 +219,7 @@ def home():
     <div class="section-head">
       <p class="eyebrow">Platform</p>
       <h2>One record for the whole journey</h2>
-      <p class="lede">We are building the system that makes a commission model auditable: patient, partner and agent portals on a single case record.</p>
+      <p class="lede">We are building the system that makes the commercial model auditable: patient, partner and agent portals on a single case record.</p>
     </div>
     <div class="grid grid--3">{platform_cards}</div>
     <div class="btn-row"><a class="btn btn--ghost" href="platform.html">What the platform will do →</a></div>

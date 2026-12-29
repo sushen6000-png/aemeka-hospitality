@@ -474,7 +474,7 @@ FAQ = [
 
 # ---------------------------------------------------------------- sources
 SOURCES = [
-    ("Press Information Bureau, Ministry of Tourism", "Promotion of Medical Value Travel, 21 December 2026 (arrival figures, visa changes, Heal in India portal)", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352269&lang=1&reg=3"),
+    ("Press Information Bureau, Ministry of Tourism", "Promotion of Medical Value Travel, 21 December 2026 (Bureau of Immigration arrival figures reported to Parliament, visa changes, Heal in India portal)", "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352269&lang=1&reg=3"),
     ("Press Information Bureau", "Medical and Wellness Tourism in India, 2 May 2026", "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/may/doc202652862301.pdf"),
     ("ThePrint", "India rolling out red carpet for medical tourists, but hidden costs & care gaps could spoil experience, 26 December 2026", "https://theprint.in/health/india-rolling-out-red-carpet-for-medical-tourists-but-hidden-costs-care-gaps-could-spoil-experience/3136827/"),
     ("ETHealthworld", "India's medical tourism market to nearly double to $16.2 bn by 2030", "https://health.economictimes.indiatimes.com/news/policy/indias-medical-tourism-market-to-nearly-double-to-16-2-bn-by-2030-govt/130727123"),
@@ -535,7 +535,7 @@ SERVICES = [
 PARTNER_TYPES = [
     ("Hospitals & clinics",
      "We bring documented, pre-qualified international patients to accredited hospitals and share the case file before arrival, so the clinical team is not starting from zero.",
-     ["Referral and service agreements", "International patient desk support", "Pre-arrival case documentation", "Monthly settlement, audited", "No exclusivity required"]),
+     ["Fixed service and marketing fee agreements", "International patient desk support", "Pre-arrival case documentation", "Monthly settlement, audited", "No exclusivity required"]),
     ("Hotels & serviced apartments",
      "Medical stays are not leisure stays. Guests arrive with a companion, need late check-out, early breakfast, wheelchair access and quiet floors, and leave dates that move.",
      ["Room blocks around admission dates", "Flexible cancellation terms", "Accessible rooms and in-room dining", "Direct billing with AEMEKA"]),
@@ -544,13 +544,13 @@ PARTNER_TYPES = [
      ["Changeable and refundable fare structures", "Stretcher and oxygen clearance support", "Airport meet-and-assist", "Volume agreements"]),
     ("Agents & referrers",
      "Clinics, insurers and employers in source markets refer patients. Referrers get a tracked case, not a WhatsApp thread.",
-     ["Case tracking with status updates", "Documented commission terms", "Compliance checks on every referral", "No patient poaching"]),
+     ["Case tracking with status updates", "Documented fee terms", "Compliance checks on every referral", "No patient poaching"]),
 ]
 
 PLATFORM = [
     ("Patient portal", "Upload records, track the opinion and estimate, pay the hospital, download discharge papers, book the follow-up call."),
     ("Partner portal", "Hospitals, hotels and travel partners see the cases referred to them, their documents, their settlement statements."),
-    ("Agent portal", "Referrers submit and track cases, with commission statements and compliance checks attached to each one."),
+    ("Agent portal", "Source-market referrers submit and track cases, with fee statements and compliance checks attached to each one."),
     ("Admin panel", "Case pipeline, document verification, partner agreements, invoicing and settlement, audit trail."),
     ("Database & integrations", "One record per patient journey, with hospital, hotel and travel systems connected through APIs rather than email."),
     ("Security & compliance", "Role-based access, encryption at rest, consent records and retention rules built for health data, not retrofitted."),
