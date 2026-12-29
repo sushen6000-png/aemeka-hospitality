@@ -110,7 +110,7 @@ def footer():
       <div>
         <a class="brand" href="index.html"><img class="brand-logo" src="aemeka-logo.png" alt="%s" width="142" height="30"></a>
         <p>We manage treatment, travel and stay for international patients in India, and the agreements with the hospitals, hotels and travel partners who deliver it.</p>
-        <p style="margin-top:.9rem;font-size:.82rem">%s<br>%s<br>%s</p>
+        <p style="margin-top:.9rem;font-size:.82rem">%s<br>%s</p>
       </div>
       <div>
         <h5>Treatment &amp; travel</h5>
@@ -155,7 +155,7 @@ def footer():
     </div>
   </div>
 </footer>""" % (SITE["name"],
-              SITE["address"], SITE["email"], SITE["phone_display"],
+              SITE["email"], SITE["phone_display"],
               SITE["year"], SITE["name"], SITE["domain"], SITE["email"])
 
 

@@ -15,7 +15,6 @@ SITE = {
     "phone_display": "+91 00000 00000",
     "phone_href": "+91000000000",
     "whatsapp": "910000000000",
-    "address": "New Delhi · Dubai · London",
     "year": "2026",
 }
 

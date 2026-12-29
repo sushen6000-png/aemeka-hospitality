@@ -117,7 +117,7 @@ def home():
   <div class="wrap stat-grid">
     <div class="stat"><b>{STATS['arrivals_2025']}</b><span>medical visa arrivals in 2025, per Bureau of Immigration figures reported to Parliament</span></div>
     <div class="stat"><b>{STATS['nabh']}</b><span>NABH-accredited hospitals, plus a few dozen with JCI accreditation</span></div>
-    <div class="stat"><b>{STATS['market_2025']}</b><span>Indian medical travel market in 2025, projected to reach {STATS['market_2030']} by 2030</span></div>
+    <div class="stat"><b>{STATS['market_2025']}</b><span>Indian medical travel market in 2025, projected to reach {STATS['market_2030']} by 2030 (industry estimates cited by the government)</span></div>
     <div class="stat"><b>1 year</b><span>medical visa validity, multiple entry, since November 2026</span></div>
   </div>
 </section>
@@ -246,7 +246,6 @@ def home():
         "name": "AEMEKA Hospitality",
         "description": "Healthcare management company arranging treatment, travel and accommodation for international patients in India.",
         "areaServed": "Worldwide",
-        "address": {"@type": "PostalAddress", "addressLocality": "New Delhi", "addressCountry": "IN"},
     }
     return page("index.html",
                 "AEMEKA Hospitality — Healthcare Travel to India, Managed End to End",

@@ -36,7 +36,7 @@ def about():
       <h2>Who we work with</h2>
       <p>Four partner tracks: hospitals and clinics, hotels and serviced apartments, travel companies and airlines, and agents, insurers and employers in source markets. Each agreement carries the same three requirements: verified accreditation, named clinicians and transparent pricing. The <a href="partners.html">partners page</a> sets out the terms.</p>
       <h2>Why India, and why now</h2>
-      <p>Medical visa arrivals were {STATS['arrivals_2025']} in 2025, down from {STATS['arrivals_2023']} in 2023, according to Bureau of Immigration figures reported to Parliament in December 2026. The market is estimated at {STATS['market_2025']} and projected to reach {STATS['market_2030']} by 2030. Money on that scale attracts good hospitals and bad intermediaries in equal measure, which is the reason this site spends as much space on how to check a claim as on the claim itself.</p>
+      <p>Medical visa arrivals were {STATS['arrivals_2025']} in 2025, down from {STATS['arrivals_2023']} in 2023, according to Bureau of Immigration figures reported to Parliament in December 2026. The market is estimated at {STATS['market_2025']} and projected to reach {STATS['market_2030']} by 2030, both industry estimates cited by the government. Money on that scale attracts good hospitals and bad intermediaries in equal measure, which is the reason this site spends as much space on how to check a claim as on the claim itself.</p>
     </div>
     <aside class="sticky-side">
       <div class="form-card">
@@ -164,7 +164,6 @@ def contact():
         <h4 style="margin-bottom:.4rem">Reach us</h4>
         <p style="font-size:.92rem;margin-bottom:.4rem">{SITE['email']}</p>
         <p style="font-size:.92rem;margin-bottom:.4rem">{SITE['phone_display']}</p>
-        <p style="font-size:.92rem;margin-bottom:0">{SITE['address']}</p>
         <p class="form-note">We reply in English and Hindi. For Arabic, French, Swahili and Bengali we use an interpreter.</p>
       </div>
     </aside>
@@ -221,7 +220,7 @@ def terms():
 <h2>Liability</h2>
 <p>To the extent the law allows, our liability for any claim arising from this service is limited to the fees we actually received for that case. Nothing here excludes liability that cannot lawfully be excluded.</p>
 <h2>Governing law</h2>
-<p>These terms are governed by the laws of India, and the courts at New Delhi have jurisdiction.</p>
+<p>These terms are governed by the laws of India, and disputes are subject to the jurisdiction of the Indian courts at the company's registered office.</p>
 """
     return page("terms.html", "Terms of service | AEMEKA Hospitality",
                 "The basis on which we provide medical travel facilitation, what we do not promise, and the limits of our liability.",
