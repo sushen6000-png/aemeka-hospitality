@@ -92,14 +92,14 @@ def header(active):
     return """
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="index.html">%s<span>%s<small>%s</small></span></a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="aemeka-logo.png" alt="%s" width="180" height="38"></a>
     <nav class="nav" id="nav">%s</nav>
     <div class="header-cta">
       <a class="btn btn--primary" href="contact.html">Start a case</a>
       <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
-</header>""" % (BRAND_MARK, SITE["name"], SITE["tagline"], "".join(parts))
+</header>""" % (SITE["name"], "".join(parts))
 
 
 def footer():
@@ -108,7 +108,7 @@ def footer():
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="brand" href="index.html">%s<span>%s<small>%s</small></span></a>
+        <a class="brand" href="index.html"><img class="brand-logo" src="aemeka-logo.png" alt="%s" width="142" height="30"></a>
         <p>We manage treatment, travel and stay for international patients in India, and the agreements with the hospitals, hotels and travel partners who deliver it.</p>
         <p style="margin-top:.9rem;font-size:.82rem">%s<br>%s<br>%s</p>
       </div>
@@ -147,14 +147,14 @@ def footer():
       </div>
     </div>
     <div class="disclaimer-box">
-      <p><strong style="color:#CFDCE6">Medical disclaimer.</strong> AEMEKA Hospitality is a healthcare management and travel facilitation company. We are not a hospital, clinic or medical practice, and we do not provide medical advice. Information on this site is general; cost ranges are indicative package prices published in 2026 and vary by hospital, city and case. Always confirm the diagnosis, the surgeon and the written estimate before you travel.</p>
+      <p><strong style="color:#CFCBC4">Medical disclaimer.</strong> AEMEKA Hospitality is a healthcare management and travel facilitation company. We are not a hospital, clinic or medical practice, and we do not provide medical advice. Information on this site is general; cost ranges are indicative package prices published in 2026 and vary by hospital, city and case. Always confirm the diagnosis, the surgeon and the written estimate before you travel.</p>
     </div>
     <div class="footer-bottom">
       <p>© %s %s. All rights reserved.</p>
       <p>%s · %s</p>
     </div>
   </div>
-</footer>""" % (BRAND_MARK, SITE["name"], SITE["tagline"],
+</footer>""" % (SITE["name"],
               SITE["address"], SITE["email"], SITE["phone_display"],
               SITE["year"], SITE["name"], SITE["domain"], SITE["email"])
 
@@ -174,12 +174,22 @@ def page(path, title, description, body, active="", schema=None):
 <meta property="og:title" content="%s">
 <meta property="og:description" content="%s">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0C3A34">
+<meta name="theme-color" content="#FAF8F5">
+<meta property="og:site_name" content="%s">
+<meta property="og:url" content="https://%s/%s">
+<meta property="og:image" content="https://%s/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AEMEKA Hospitality - healthcare travel to India, managed end to end">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://%s/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icon-512.png" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 %s
 </head>
 <body>
@@ -191,8 +201,9 @@ def page(path, title, description, body, active="", schema=None):
 %s
 <script src="main.js"></script>
 </body>
-</html>""" % (title, description, SITE["domain"], path, title, description, ld,
-              header(active), body, footer())
+</html>""" % (title, description, SITE["base_url"], path, title, description,
+              SITE["name"], SITE["base_url"], path, SITE["base_url"], SITE["base_url"],
+              ld, header(active), body, footer())
 
 
 def table(head, rows, note="", highlight=1):

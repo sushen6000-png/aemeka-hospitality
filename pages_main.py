@@ -196,7 +196,7 @@ def home():
 <section class="section section--dark">
   <div class="wrap two-col two-col--wide">
     <div>
-      <p class="eyebrow" style="color:#C9A87F">Standards</p>
+      <p class="eyebrow" style="color:#E9A17C">Standards</p>
       <h2>The standards we hold our partners to</h2>
       <p>India's medical travel sector is growing fast and is only partly regulated. A 2026 review of the sector found three persistent problems: treatment costs that are not transparent, intermediaries nobody oversees, and support that stops at the hospital gate.</p>
       <p>Every AEMEKA agreement addresses those three in writing. That is what a management company is for.</p>
@@ -204,11 +204,11 @@ def home():
     </div>
     <div>
       <ul class="list-check">
-        <li style="color:#B9C7D2">Accreditation verified in the accreditor's own directory, with the check date on file.</li>
-        <li style="color:#B9C7D2">A named surgeon and their personal volume for the procedure.</li>
-        <li style="color:#B9C7D2">Written estimates with the exclusions listed, and a written complications policy.</li>
-        <li style="color:#B9C7D2">Patient money goes to the hospital, never to an individual.</li>
-        <li style="color:#B9C7D2">Discharge documents and imaging handed over in English before departure.</li>
+        <li style="color:#C9C5BE">Accreditation verified in the accreditor's own directory, with the check date on file.</li>
+        <li style="color:#C9C5BE">A named surgeon and their personal volume for the procedure.</li>
+        <li style="color:#C9C5BE">Written estimates with the exclusions listed, and a written complications policy.</li>
+        <li style="color:#C9C5BE">Patient money goes to the hospital, never to an individual.</li>
+        <li style="color:#C9C5BE">Discharge documents and imaging handed over in English before departure.</li>
       </ul>
     </div>
   </div>

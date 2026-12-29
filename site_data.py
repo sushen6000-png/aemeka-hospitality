@@ -10,6 +10,7 @@ SITE = {
     "name": "AEMEKA Hospitality",
     "tagline": "Global healthcare management",
     "domain": "aemeka.com",
+    "base_url": "sushen6000-png.github.io/aemeka-hospitality",
     "email": "hello@example.com",
     "phone_display": "+91 00000 00000",
     "phone_href": "+91000000000",

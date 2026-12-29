@@ -58,13 +58,13 @@ def main():
             f.write(html)
 
     urls = "".join(
-        "  <url><loc>https://%s/%s</loc></url>\n" % (SITE["domain"], n)
+        "  <url><loc>https://%s/%s</loc></url>\n" % (SITE["base_url"], n)
         for n in pages if n != "404.html")
     with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s</urlset>\n' % urls)
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write("User-agent: *\nAllow: /\n\nSitemap: https://%s/sitemap.xml\n" % SITE["domain"])
+        f.write("User-agent: *\nAllow: /\n\nSitemap: https://%s/sitemap.xml\n" % SITE["base_url"])
 
     print("built %d pages into %s" % (len(pages), OUT))
 

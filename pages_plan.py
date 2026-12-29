@@ -112,17 +112,17 @@ def costs():
 <section class="section section--dark">
   <div class="wrap two-col">
     <div>
-      <p class="eyebrow" style="color:#F2C6A6">Paying</p>
+      <p class="eyebrow" style="color:#E9A17C">Paying</p>
       <h2>Money, insurance and the one rule that matters</h2>
       <p>Most international insurers do not have direct-billing arrangements with Indian hospitals. You pay, then claim. Ask your insurer for pre-authorisation before you travel and confirm the hospital will issue itemised bills, or the claim will be refused.</p>
       <p><strong style="color:#fff">Pay the hospital directly.</strong> Cards, wire transfer, or foreign cash against a hospital receipt. Never hand cash to an individual facilitator, and never pay a deposit to a personal account.</p>
     </div>
     <div>
       <ul class="list-check">
-        <li style="color:#B9CFC9">Get the estimate in writing, on hospital letterhead, with the implant brand named.</li>
-        <li style="color:#B9CFC9">Confirm the exchange-rate basis and whether GST applies to your bill.</li>
-        <li style="color:#B9CFC9">Ask for a single point of contact in the hospital's international office.</li>
-        <li style="color:#B9CFC9">Keep every invoice, discharge summary and payment receipt for your insurer.</li>
+        <li style="color:#C9C5BE">Get the estimate in writing, on hospital letterhead, with the implant brand named.</li>
+        <li style="color:#C9C5BE">Confirm the exchange-rate basis and whether GST applies to your bill.</li>
+        <li style="color:#C9C5BE">Ask for a single point of contact in the hospital's international office.</li>
+        <li style="color:#C9C5BE">Keep every invoice, discharge summary and payment receipt for your insurer.</li>
       </ul>
     </div>
   </div>
