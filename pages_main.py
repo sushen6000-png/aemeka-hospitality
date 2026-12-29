@@ -58,6 +58,25 @@ def home():
     platform_cards = "".join(f"""
       <div class="card"><h3>{t}</h3><p>{d}</p></div>""" for t, d in PLATFORM[:3])
 
+    section_links = "".join(f"""
+      <a class="card" href="{href}">
+        <div class="icon">{icon(ic)}</div>
+        <h3>{name}</h3>
+        <p>{line}</p>
+        <span class="card-link">Open</span>
+      </a>""" for href, name, line, ic in [
+        ("accommodation.html", "Accommodation", "Stays near the hospital, priced by the week, with dates that can move.", "globe"),
+        ("second-opinion.html", "Second medical opinion", "A written opinion from a specialist before you buy a ticket.", "chat"),
+        ("online-consultation.html", "Online consultation", "A scheduled video call with the treating doctor, before or after.", "clock"),
+        ("medical-records.html", "Medical records", "What we collect, who sees it, and how it is deleted.", "doc"),
+        ("airport-transport.html", "Airport pickup", "Meet and assist, transfers, discharge transport.", "plane"),
+        ("insurance.html", "Insurance", "Reimbursement, pre-authorisation and the documents a claim needs.", "wallet"),
+        ("patient-support.html", "Patient support", "One named case manager from first message to follow-up.", "shield"),
+        ("corporate-healthcare.html", "Corporate healthcare", "For employers, insurers and associations.", "clipboard"),
+        ("become-an-agent.html", "Become an agent", "Referral agreements, verified and auditable.", "leaf"),
+        ("blog.html", "Health blog", "Guides on cost, visas, hospitals and recovery.", "sparkle"),
+      ])
+
     cost_rows = [
         ("Coronary artery bypass (CABG)", "$5,300 – 8,700", "$70,000 – 200,000", "$25,000 – 45,000", "65–97%"),
         ("Robotic total knee replacement", "$4,300 – 7,300", "$35,000 – 60,000", "$15,000 – 22,000", "51–93%"),
@@ -123,6 +142,17 @@ def home():
       <p class="lede">Six services, each one a handover that usually goes wrong when a patient arranges treatment abroad alone.</p>
     </div>
     <div class="grid grid--3">{service_cards}</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">All sections</p>
+      <h2>Everything around the treatment</h2>
+      <p class="lede">Ten more pages, each one a part of the trip that a patient usually ends up arranging alone.</p>
+    </div>
+    <div class="grid grid--4">{section_links}</div>
   </div>
 </section>
 

@@ -5,6 +5,12 @@ front door of the platform that follows it.
 
 ## What is built
 
+**All 18 sections have their own live page** (29 December 2026): home, treatments, hospitals,
+medical travel, accommodation, second opinion, online consultation, medical records, airport
+pickup, insurance, patient support, corporate healthcare, partners, become an agent, about,
+health blog, contact — plus costs, destinations, visa, the journey, wellness, platform, FAQ and
+the legal pages. 50 pages in total.
+
 - **39 pages.** Home, 22 treatment pages, treatments index, destinations, costs,
   hospitals, the patient journey, visa, wellness, **partners** (four tracks, agreement
   process, partner standards), **platform** (scope and build order), about, FAQ,

@@ -31,15 +31,18 @@ python3 -m http.server 8000
 | `pages_main.py` | Home, treatment index, treatment detail template. |
 | `pages_plan.py` | Destinations, costs, hospitals, process, visa, wellness. |
 | `pages_company.py` | Partners and platform. |
+| `pages_sections.py` | The eleven section pages (services, records, corporate, agents, blog). |
 | `pages_info.py` | About, FAQ, contact, privacy, terms, medical disclaimer, 404. |
 | `build.py` | Renders every page plus `sitemap.xml` and `robots.txt`. |
 | `style.css` | The design system. Colours and type at the top as CSS variables. |
 | `main.js` | Mobile nav, treatment filter, enquiry form (composes a `mailto:`). |
 | `*.html` | Generated. Do not edit by hand; edit the Python and rebuild. |
 
-39 pages: home, 22 treatment pages, treatments index, destinations, costs, hospitals,
-the journey, visa, wellness, partners, platform, about, FAQ, contact, three legal pages
-and a 404.
+50 pages: home, 22 treatment pages, treatments index, destinations, costs, hospitals,
+the journey, visa, wellness, partners, platform, about, FAQ, contact, three legal pages,
+a 404, and the eleven section pages — medical travel, accommodation, second opinion,
+online consultation, medical records, airport pickup, insurance, patient support,
+corporate healthcare, become an agent and the health blog.
 
 ## The commercial model, as the site tells it
 
@@ -89,6 +92,15 @@ and a 404.
 
 Price ranges are indicative package prices, not quotes, and are labelled that way
 wherever they appear.
+
+## Copy rules for these pages
+
+Health advertising in India is governed by the NMC's professional conduct regulations, which
+prohibit self-promotion, comparative claims, guarantees of outcomes and the solicitation of
+patients. Every page here stays inside that line: no superlatives, no "best", no promised
+results. Where a commercial term is not yet decided (book versus introduce, free versus paid,
+commission rate, introducer versus broker) the page describes the process and says the term is
+confirmed in writing before the patient commits. Do not replace those lines with invented terms.
 
 ## Known gaps
 

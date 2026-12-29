@@ -5,11 +5,28 @@ from site_data import SITE
 
 NAV = [
     ("treatments.html", "Treatments"),
-    ("destinations.html", "Destinations"),
-    ("costs.html", "Costs"),
-    ("partners.html", "Partners"),
-    ("platform.html", "Platform"),
-    ("about.html", "About"),
+    ("hospitals.html", "Hospitals"),
+    ("medical-travel.html", "Medical travel"),
+    ("Services", [
+        ("accommodation.html", "Accommodation"),
+        ("second-opinion.html", "Second medical opinion"),
+        ("online-consultation.html", "Online consultation"),
+        ("medical-records.html", "Medical records"),
+        ("airport-transport.html", "Airport pickup & transport"),
+        ("insurance.html", "Travel & medical insurance"),
+        ("patient-support.html", "Patient support"),
+        ("corporate-healthcare.html", "Corporate healthcare"),
+    ]),
+    ("Partners", [
+        ("partners.html", "Partner with us"),
+        ("become-an-agent.html", "Become an agent"),
+    ]),
+    ("Company", [
+        ("about.html", "About AEMEKA"),
+        ("platform.html", "The platform"),
+        ("blog.html", "Health blog & resources"),
+        ("contact.html", "Contact us"),
+    ]),
 ]
 
 ICONS = {
@@ -55,10 +72,23 @@ BRAND_MARK = ('<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">'
 
 
 def header(active):
-    links = []
-    for href, label in NAV:
-        cur = ' aria-current="page"' if href == active else ""
-        links.append('<a href="%s"%s>%s</a>' % (href, cur, label))
+    parts = []
+    for item in NAV:
+        if isinstance(item[1], str):
+            href, label = item
+            cur = ' aria-current="page"' if href == active else ""
+            parts.append('<a href="%s"%s>%s</a>' % (href, cur, label))
+        else:
+            label, children = item
+            is_cur = any(h == active for h, _ in children)
+            links = "".join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == active else "", l)
+                            for h, l in children)
+            cur = ' is-current' if is_cur else ""
+            parts.append(
+                '<div class="nav-drop%s">'
+                '<button type="button" class="nav-drop-btn" aria-expanded="false">%s'
+                '<svg viewBox="0 0 12 12" aria-hidden="true" width="10" height="10"><path d="M2 4.5 6 8.5 10 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'
+                '</button><div class="nav-drop-menu">%s</div></div>' % (cur, label, links))
     return """
 <header class="site-header">
   <div class="wrap header-inner">
@@ -69,7 +99,7 @@ def header(active):
       <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
-</header>""" % (BRAND_MARK, SITE["name"], SITE["tagline"], "".join(links))
+</header>""" % (BRAND_MARK, SITE["name"], SITE["tagline"], "".join(parts))
 
 
 def footer():
@@ -83,27 +113,34 @@ def footer():
         <p style="margin-top:.9rem;font-size:.82rem">%s<br>%s<br>%s</p>
       </div>
       <div>
-        <h5>For patients</h5>
+        <h5>Treatment &amp; travel</h5>
         <a href="treatments.html">Treatments</a>
-        <a href="destinations.html">Destinations</a>
+        <a href="hospitals.html">Hospitals &amp; doctors</a>
+        <a href="medical-travel.html">Medical travel</a>
         <a href="costs.html">Costs</a>
-        <a href="process.html">The journey</a>
+        <a href="destinations.html">Cities</a>
         <a href="visa.html">Medical visa</a>
         <a href="faq.html">FAQ</a>
       </div>
       <div>
-        <h5>For partners</h5>
-        <a href="partners.html">Partner with us</a>
-        <a href="partners.html#hospitals">Hospitals &amp; clinics</a>
-        <a href="partners.html#hotels">Hotels &amp; stays</a>
-        <a href="partners.html#travel">Travel companies</a>
-        <a href="platform.html">The platform</a>
+        <h5>Services</h5>
+        <a href="accommodation.html">Accommodation</a>
+        <a href="second-opinion.html">Second opinion</a>
+        <a href="online-consultation.html">Online consultation</a>
+        <a href="medical-records.html">Medical records</a>
+        <a href="airport-transport.html">Airport pickup</a>
+        <a href="insurance.html">Insurance</a>
+        <a href="patient-support.html">Patient support</a>
+        <a href="corporate-healthcare.html">Corporate healthcare</a>
       </div>
       <div>
-        <h5>Company</h5>
-        <a href="about.html">About</a>
+        <h5>Company &amp; partners</h5>
+        <a href="partners.html">Partner with us</a>
+        <a href="become-an-agent.html">Become an agent</a>
+        <a href="platform.html">The platform</a>
+        <a href="about.html">About AEMEKA</a>
+        <a href="blog.html">Health blog</a>
         <a href="contact.html">Contact</a>
-        <a href="hospitals.html">Hospital standards</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
         <a href="disclaimer.html">Medical disclaimer</a>
@@ -158,7 +195,7 @@ def page(path, title, description, body, active="", schema=None):
               header(active), body, footer())
 
 
-def table(head, rows, note=""):
+def table(head, rows, note="", highlight=1):
     h = "".join("<th>%s</th>" % c for c in head)
     body = ""
     for r in rows:
@@ -167,7 +204,7 @@ def table(head, rows, note=""):
             cls = ""
             if i == 0:
                 cls = ' class="name"'
-            elif i == 1:
+            elif highlight is not None and i == highlight:
                 cls = ' class="india"'
             cells += "<td%s>%s</td>" % (cls, c)
         body += "<tr>%s</tr>" % cells

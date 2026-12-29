@@ -12,6 +12,7 @@ import pages_main                                # noqa: E402
 import pages_plan                                # noqa: E402
 import pages_info                                # noqa: E402
 import pages_company                             # noqa: E402
+import pages_sections                            # noqa: E402
 
 OUT = os.path.join(HERE, "site")
 if "--out" in sys.argv:
@@ -33,6 +34,17 @@ def main():
     pages["wellness.html"] = pages_plan.wellness()
     pages["partners.html"] = pages_company.partners()
     pages["platform.html"] = pages_company.platform()
+    pages["medical-travel.html"] = pages_sections.medical_travel()
+    pages["accommodation.html"] = pages_sections.accommodation()
+    pages["second-opinion.html"] = pages_sections.second_opinion()
+    pages["online-consultation.html"] = pages_sections.online_consultation()
+    pages["medical-records.html"] = pages_sections.medical_records()
+    pages["airport-transport.html"] = pages_sections.airport_transport()
+    pages["insurance.html"] = pages_sections.insurance()
+    pages["patient-support.html"] = pages_sections.patient_support()
+    pages["corporate-healthcare.html"] = pages_sections.corporate()
+    pages["become-an-agent.html"] = pages_sections.become_an_agent()
+    pages["blog.html"] = pages_sections.blog()
     pages["about.html"] = pages_info.about()
     pages["faq.html"] = pages_info.faq()
     pages["contact.html"] = pages_info.contact()
