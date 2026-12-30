@@ -4,7 +4,7 @@
   // email instead, so the site works whether or not the backend is deployed.
   // When the backend is live, put its origin here, for example:
   //   var API_BASE = 'https://aemeka-case-desk.onrender.com';
-  var API_BASE = '';
+  var API_BASE = 'https://aemeka-case-desk.onrender.com';
 
   // Mobile navigation
   var toggle = document.getElementById('navToggle');
