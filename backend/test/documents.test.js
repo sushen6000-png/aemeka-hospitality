@@ -53,7 +53,15 @@ test('the uploaded report is stored with metadata and attributed to the patient'
   assert.equal(doc.mime_type, 'application/pdf');
   assert.equal(doc.uploaded_by_kind, 'patient');
   assert.ok(doc.byte_size > 0);
-  assert.match(doc.storage_key, /\.pdf$/);
+  assert.equal(doc.storage_key, 'db', 'stored in the database, not on disk');
+});
+
+test('the file bytes are kept in document_blobs', async () => {
+  const { one } = await import('../src/db.js');
+  const blob = await one('select bytes from document_blobs where document_id = $1', [docId]);
+  assert.ok(blob, 'blob row exists');
+  const bytes = Buffer.isBuffer(blob.bytes) ? blob.bytes : Buffer.from(blob.bytes);
+  assert.equal(bytes.length, PDF.length);
 });
 
 test('staff can download the file and the response is not cacheable', async () => {

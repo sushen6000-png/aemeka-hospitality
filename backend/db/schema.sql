@@ -193,3 +193,11 @@ create table if not exists rate_limits (
   window_start  timestamptz not null,
   count         int not null
 );
+
+-- ------------------------------------------------------------ file contents
+-- Used when UPLOAD_STORE=db, so a host without a persistent disk keeps the
+-- files it was sent. One row per document, at most 8 MB each.
+create table if not exists document_blobs (
+  document_id  bigint primary key references documents(id) on delete cascade,
+  bytes        bytea not null
+);

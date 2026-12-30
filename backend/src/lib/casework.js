@@ -3,6 +3,7 @@
 import { query, one, withTx } from '../db.js';
 import { nextCaseRef } from './refs.js';
 import { getSetting } from './settings.js';
+import { storageKeyFor } from './upload.js';
 
 export async function createCase(data, { actor = null, actorLabel = null, run = null } = {}) {
   // Read the retention policy before opening a transaction: a settings read
@@ -126,8 +127,11 @@ export async function saveDocuments(caseId, files, { user, kind = 'medical_repor
     const rows = await query(
       `insert into documents (case_id, filename, mime_type, byte_size, storage_key, kind, uploaded_by_user_id, uploaded_by_kind)
        values ($1,$2,$3,$4,$5,$6,$7,$8) returning id`,
-      [caseId, f.originalname, f.mimetype, f.size, f.filename, kind, user ? user.id : null, uploadedByKind],
+      [caseId, f.originalname, f.mimetype, f.size, storageKeyFor(f), kind, user ? user.id : null, uploadedByKind],
     );
+    if (storageKeyFor(f) === 'db' && f.buffer) {
+      await query('insert into document_blobs (document_id, bytes) values ($1,$2)', [rows[0].id, f.buffer]);
+    }
     saved.push(rows[0].id);
     await query(
       `insert into case_events (case_id, kind, actor_user_id, actor_label, visibility, body)

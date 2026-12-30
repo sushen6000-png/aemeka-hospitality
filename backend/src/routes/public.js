@@ -62,7 +62,7 @@ function multerArray(req, res, next) {
 
 publicRouter.post('/intake', multerArray, async (req, res) => {
   const files = req.files || [];
-  const cleanup = () => files.forEach((f) => removeUpload(f.filename));
+  const cleanup = () => files.forEach((f) => removeUpload(f));
   const body = req.body || {};
 
   try {

@@ -17,6 +17,9 @@ export const config = {
   pgliteDir: process.env.PGLITE_DIR || '',
 
   dataDir: path.resolve(process.env.DATA_DIR || './data'),
+  // 'db' keeps uploaded files in Postgres (works on a host with no disk);
+  // 'disk' writes them under DATA_DIR/uploads (needs a persistent volume).
+  uploadStore: (process.env.UPLOAD_STORE || 'db').toLowerCase() === 'disk' ? 'disk' : 'db',
   uploadsDir: path.resolve(process.env.DATA_DIR || './data', 'uploads'),
 
   allowedOrigins: (process.env.PUBLIC_SITE_ORIGINS || '')

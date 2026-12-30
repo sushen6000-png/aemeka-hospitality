@@ -79,9 +79,11 @@ Two things are needed, both from you:
 
 1. **A Postgres database.** Neon, Supabase or Railway all have a free tier that
    is enough to start. Copy the connection string.
-2. **A host for the service.** Render (free tier sleeps after inactivity, paid
-   is about $7/month and stays awake), Railway, Fly.io, or any Docker host. The
-   service needs a persistent disk for uploaded documents.
+2. **A host for the service.** Render's free plan is enough: it sleeps after 15
+   minutes idle (first visit afterwards takes 30-60 seconds), and because it has
+   no persistent disk, uploaded files are stored in the database instead
+   (`UPLOAD_STORE=db`, the default). A paid instance with a volume is only needed
+   once the file volume outgrows the free database.
 
 ### Render, in order
 
@@ -90,7 +92,7 @@ Two things are needed, both from you:
 3. In Render: **New → Blueprint**, point it at this repo. It reads
    `backend/render.yaml`.
 4. Set `DATABASE_URL` to the Neon string. `PUBLIC_SITE_ORIGINS` is already the
-   GitHub Pages origin.
+   GitHub Pages origin, and `UPLOAD_STORE=db` is set for you.
 5. Deploy. The build runs `npm ci --omit=dev`; the start command is
    `node src/server.js`.
 6. Open the Render shell and run:
@@ -122,7 +124,8 @@ docker run -p 8080:8080 \
 | `PGLITE_DIR` | Local development only: use PGlite in this directory instead of Postgres. |
 | `PORT` | Default 8080. |
 | `PUBLIC_SITE_ORIGINS` | Comma-separated origins allowed to POST to `/api/*`. |
-| `DATA_DIR` | Where uploaded documents are written. Must be persistent and private. |
+| `UPLOAD_STORE` | `db` (default) keeps uploaded files in Postgres, so a host with no disk still keeps them. `disk` writes them under `DATA_DIR` and needs a persistent volume. |
+| `DATA_DIR` | Only with `UPLOAD_STORE=disk`: where uploaded documents are written. Must be persistent and private. |
 | `CONSENT_VERSION` | Stored with every submission. Change it when the privacy text changes. |
 | `SESSION_HOURS`, `SESSION_IDLE_MINUTES` | Session lifetime and idle timeout. |
 | `NOTIFY_WEBHOOK_URL` | Optional. A JSON POST to this URL on every new case (Slack, WhatsApp Cloud API, a mail relay). Carries the reference and the kind of enquiry, never medical detail. |

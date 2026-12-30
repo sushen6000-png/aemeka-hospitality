@@ -5,7 +5,7 @@ services:
   - type: web
     name: aemeka-case-desk
     runtime: node
-    plan: starter
+    plan: free
     rootDir: backend
     buildCommand: npm ci --omit=dev
     startCommand: node src/server.js
@@ -15,15 +15,11 @@ services:
         value: production
       - key: PUBLIC_SITE_ORIGINS
         value: https://sushen6000-png.github.io
-      - key: DATA_DIR
-        value: /var/data
       - key: SESSION_HOURS
         value: "12"
       - key: SESSION_IDLE_MINUTES
         value: "60"
+      - key: UPLOAD_STORE
+        value: db
       - key: DATABASE_URL
         sync: false
-    disk:
-      name: aemeka-data
-      mountPath: /var/data
-      sizeGB: 1
