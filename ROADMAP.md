@@ -80,8 +80,14 @@ access design is reviewed. A demo with fake data is fine and worth building earl
 
 ### Phase 2 — enquiries
 
-- [ ] Form backend with routing by enquiry type (patient / hospital / hotel / travel / agent).
-- [ ] Secure file upload for medical reports, with encryption and a stated retention period.
+- [x] Case desk backend: enquiries saved to Postgres with the enquiry type, consent
+      version and retention date. Built 30 December 2026 in `backend/`. Not deployed yet:
+      it needs a database and a host.
+- [x] Secure file upload for medical reports (private storage, authenticated download,
+      type and size limits, retention date per case).
+- [x] Admin panel and partner and agent portals, scoped by role and audited.
+- [ ] Deploy the backend, point `API_BASE` in `main.js` at it, and send the first
+      real enquiry through it.
 - [ ] WhatsApp Business click-to-chat and a saved-reply flow.
 - [ ] Privacy-friendly analytics and Search Console.
 

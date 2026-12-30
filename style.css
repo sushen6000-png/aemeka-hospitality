@@ -374,3 +374,12 @@ details.faq p:last-child{margin-bottom:0}
 /* ---------- focus ---------- */
 .btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--teal-900);outline-offset:3px}
 .site-footer a:focus-visible,.section--dark a:focus-visible{outline-color:#FFFFFF}
+
+/* Enquiry form: consent, honeypot, result message */
+.check{display:flex;gap:.65rem;align-items:flex-start;font-size:.92rem;color:var(--ink-soft);margin:0 0 1.1rem;line-height:1.5}
+.check input{width:auto;margin-top:.3rem;flex:0 0 auto}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-result{margin-top:1rem;padding:.85rem 1rem;border-radius:10px;font-size:.94rem;border:1px solid var(--line);background:var(--sand-2)}
+.form-result--ok{background:#E4F1EA;border-color:#CFE6DA;color:#1F6B45}
+.form-result--bad{background:#FBE7E3;border-color:#F2CFC8;color:#9B2C1E}
+.form-result a{color:inherit;text-decoration:underline}

@@ -145,8 +145,18 @@ def contact():
         <div class="field"><label for="message">Your case, in a few lines</label>
           <textarea id="message" name="message" placeholder="Diagnosis, what has been advised, what you have had done so far, and any condition that matters (diabetes, heart disease, blood thinners)."></textarea>
         </div>
-        <button class="btn btn--primary" type="submit">Send enquiry</button>
-        <p class="form-note">This opens your email app with the details filled in, so nothing is stored on this site. You can also write to us directly at {SITE['email']}.</p>
+        <div class="field"><label for="files">Reports, if you have them (optional)</label>
+          <input id="files" name="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic">
+          <p class="form-note">Up to 3 files, 8 MB each. A phone photo of a printed report is fine.</p>
+        </div>
+        <label class="check" for="consent">
+          <input id="consent" name="consent" type="checkbox" required>
+          <span>I agree to AEMEKA using these details to reply to my enquiry, as described in the <a href="privacy.html">privacy policy</a>.</span>
+        </label>
+        <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <button class="btn btn--primary" type="submit" id="formSubmit">Send enquiry</button>
+        <p class="form-note" id="formNote">We use these details only to reply to your enquiry. You can also write to us directly at {SITE['email']}.</p>
+        <div id="formResult" class="form-result" role="status" aria-live="polite" hidden></div>
       </form>
       <div class="callout" style="margin-top:1.4rem"><h4>Please do not send payment details</h4><p>We never ask for card numbers, bank details or passwords, and we never ask you to transfer money to a person. Payment is made to the hospital, against a hospital receipt.</p></div>
     </div>

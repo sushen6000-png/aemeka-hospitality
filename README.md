@@ -55,6 +55,18 @@ corporate healthcare, become an agent and the health blog.
 - The site says all of this on the page, because patients ask and partners should know
   what they are buying.
 
+## The case desk (backend)
+
+`backend/` is the case management service: a patient enquiry is saved to a
+Postgres database as a case, staff work it in an admin panel, and partner
+hospitals and source-market agents get their own portals. Node.js, Postgres,
+no framework build step. Its own README explains how to run it and what it needs.
+
+It is not deployed yet. It needs a Postgres database and a host (free tiers
+exist); the static site stays on GitHub Pages either way. Until `API_BASE` in
+`main.js` points at a running instance, the enquiry form composes an email as
+before, so nothing is broken in the meantime.
+
 ## Before this goes live
 
 1. **Contact details.** `SITE` in `site_data.py` holds the name, email, phone, WhatsApp
@@ -62,8 +74,9 @@ corporate healthcare, become an agent and the health blog.
    `aemeka.com`). Replace them, then rebuild.
 2. **Canonical domain.** `SITE["domain"]` feeds the canonical tags, `sitemap.xml` and
    `robots.txt`.
-3. **Enquiry form.** It composes an email in the visitor's own mail app. Point it at a
-   form backend (Formspree, Netlify Forms, or your own endpoint) in `main.js`.
+3. **Enquiry form.** It composes an email in the visitor's own mail app until the case
+   desk is deployed. Set `API_BASE` in `main.js` to the backend origin and it saves the
+   enquiry to the database instead, with the reports attached.
 4. **Photography.** The site uses typography, colour and inline SVG only. Add real
    photographs of hospitals, partner hotels, cities and the team.
 5. **Legal review.** `privacy.html`, `terms.html` and `disclaimer.html` were drafted here

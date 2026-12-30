@@ -1,0 +1,27 @@
+{
+  "name": "aemeka-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AEMEKA Hospitality case management backend: patient intake, admin panel, partner and agent portals.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "PGLITE_DIR=./data/pglite node src/server.js",
+    "migrate": "node db/migrate.js",
+    "seed:demo": "node db/seed-demo.js",
+    "create-admin": "node db/create-admin.js",
+    "test": "node --test test/*.test.js",
+    "retention": "node db/retention.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.1",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.17"
+  }
+}
