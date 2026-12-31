@@ -70,8 +70,10 @@ before, so nothing is broken in the meantime.
 ## Before this goes live
 
 1. **Contact details.** `SITE` in `site_data.py` holds the name, email, phone, WhatsApp
-   number and domain. All are placeholders (`hello@example.com`, `+91 00000 00000`,
-   `aemeka.com`). Replace them, then rebuild.
+   number and domain. The email is set to the operator's address
+   (`sushen6000@gmail.com`) as an interim; the phone, WhatsApp and domain are still
+   unset or placeholders. Fill in a phone only once a business number is approved: the
+   footer and the contact page leave the line out while `phone_display` is empty.
 2. **Canonical domain.** `SITE["domain"]` feeds the canonical tags, `sitemap.xml` and
    `robots.txt`.
 3. **Enquiry form.** It composes an email in the visitor's own mail app until the case

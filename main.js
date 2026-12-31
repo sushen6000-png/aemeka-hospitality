@@ -88,7 +88,7 @@
       // No backend configured yet: hand the enquiry to the visitor's mail app.
       if (!API_BASE) {
         var subject = 'Treatment enquiry — ' + get('name') + ' (' + get('country') + ')';
-        window.location.href = 'mailto:hello@example.com?subject=' +
+        window.location.href = 'mailto:sushen6000@gmail.com?subject=' +
           encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
         return;
       }

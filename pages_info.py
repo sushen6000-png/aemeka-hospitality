@@ -173,7 +173,7 @@ def contact():
         <hr style="margin:1.2rem 0">
         <h4 style="margin-bottom:.4rem">Reach us</h4>
         <p style="font-size:.92rem;margin-bottom:.4rem">{SITE['email']}</p>
-        <p style="font-size:.92rem;margin-bottom:.4rem">{SITE['phone_display']}</p>
+        <!-- PHONE: no business number has been approved for the site yet. When one is, add it here as a line like: <p style="font-size:.92rem;margin-bottom:.4rem">+91 ...</p> -->
         <p class="form-note">We reply in English and Hindi. For Arabic, French, Swahili and Bengali we use an interpreter.</p>
       </div>
     </aside>

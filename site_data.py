@@ -11,10 +11,13 @@ SITE = {
     "tagline": "Global healthcare management",
     "domain": "aemeka.com",
     "base_url": "sushen6000-png.github.io/aemeka-hospitality",
-    "email": "hello@example.com",
-    "phone_display": "+91 00000 00000",
-    "phone_href": "+91000000000",
-    "whatsapp": "910000000000",
+    # The operator's own address, used until a domain mailbox is approved.
+    "email": "sushen6000@gmail.com",
+    # No business phone number has been approved for the site. Leave these empty
+    # and the phone line is omitted; fill them in and it appears again.
+    "phone_display": "",
+    "phone_href": "",
+    "whatsapp": "",
     "year": "2026",
 }
 

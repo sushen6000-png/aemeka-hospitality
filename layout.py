@@ -102,6 +102,16 @@ def header(active):
 </header>""" % (SITE["name"], "".join(parts))
 
 
+def contact_block():
+    """Email always; the phone line only once a business number is approved."""
+    phone = SITE.get("phone_display") or ""
+    if phone:
+        return "%s<br>%s" % (SITE["email"], phone)
+    return ("%s\n"
+            "        <!-- PHONE: no business number has been approved for the site yet."
+            " When one is, add it here as a second line: <br>+91 ... -->" % SITE["email"])
+
+
 def footer():
     return """
 <footer class="site-footer">
@@ -110,7 +120,7 @@ def footer():
       <div>
         <a class="brand" href="index.html"><img class="brand-logo" src="aemeka-logo.png" alt="%s" width="142" height="30"></a>
         <p>We manage treatment, travel and stay for international patients in India, and the agreements with the hospitals, hotels and travel partners who deliver it.</p>
-        <p style="margin-top:.9rem;font-size:.82rem">%s<br>%s</p>
+        <p style="margin-top:.9rem;font-size:.82rem">%s</p>
       </div>
       <div>
         <h5>Treatment &amp; travel</h5>
@@ -156,7 +166,7 @@ def footer():
     </div>
   </div>
 </footer>""" % (SITE["name"],
-              SITE["email"], SITE["phone_display"],
+              contact_block(),
               SITE["year"], SITE["name"], SITE["domain"], SITE["email"])
 
 

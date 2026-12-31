@@ -39,7 +39,7 @@ export const config = {
 
   brand: {
     name: 'AEMEKA Hospitality',
-    email: process.env.SITE_EMAIL || 'hello@example.com',
+    email: process.env.SITE_EMAIL || 'sushen6000@gmail.com',
   },
 };
 
