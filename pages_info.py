@@ -151,11 +151,11 @@ def contact():
         </div>
         <label class="check" for="consent">
           <input id="consent" name="consent" type="checkbox" required>
-          <span>I agree to AEMEKA using these details to reply to my enquiry, as described in the <a href="privacy.html">privacy policy</a>.</span>
+          <span>I agree to AEMEKA using these details to reply to my enquiry, as described in the <a href="consent.html">consent notice</a> and the <a href="privacy.html">privacy policy</a>.</span>
         </label>
         <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
         <button class="btn btn--primary" type="submit" id="formSubmit">Send enquiry</button>
-        <p class="form-note" id="formNote">We use these details only to reply to your enquiry. You can also write to us directly at {SITE['email']}.</p>
+        <p class="form-note" id="formNote">Your details are saved on our case desk so we can reply, and if you travel, coordinate your treatment. The <a href="consent.html">consent notice</a> says what we collect and who sees it.</p>
         <div id="formResult" class="form-result" role="status" aria-live="polite" hidden></div>
       </form>
       <div class="callout" style="margin-top:1.4rem"><h4>Please do not send payment details</h4><p>We never ask for card numbers, bank details or passwords, and we never ask you to transfer money to a person. Payment is made to the hospital, against a hospital receipt.</p></div>
@@ -192,24 +192,54 @@ def privacy():
     body = page_hero("Privacy policy",
                      "What we collect, why we collect it, who sees it and how long we keep it.",
                      [("index.html", "Home"), ("privacy.html", "Privacy")]) + LEGAL_WRAP % """
-<p><em>Last updated 29 December 2026.</em></p>
+<!-- INTERIM CONTACT: sushen6000@gmail.com is the operator's own address, used here because no address for the site has been approved yet. When one is, replace every occurrence on this page and on consent.html, and remove this comment. -->
+<p><em>Last updated 1 January 2027.</em></p>
 <h2>What we collect</h2>
-<p>Your name, country, contact details, the treatment you are considering, and any medical reports you choose to send us. Medical records are sensitive personal data and we treat them as such.</p>
+<p>When you send the enquiry form we collect your name, the country you are writing from, your email address, your phone or WhatsApp number if you give one, who you are writing as (a patient, a hospital, a hotel, a travel company, an agent), the treatment you are considering, when you could travel, and the description of your case. You can attach up to three files, usually medical reports; the form accepts PDF, JPG, PNG, WebP and HEIC up to 8 MB each. Medical records are sensitive personal data and we treat them as such.</p>
+<p>With the enquiry we also record the date and time you sent it, the version of the consent wording you agreed to, a reference number such as AEM-2026-0001, and the IP address and browser your submission came from.</p>
+<h2>Where it is stored</h2>
+<p>The form sends your details to our case desk, a server we run, and the enquiry is written into a database as a case record. The reports you attach are stored in that database too, not on a public link and not in an email inbox. The server is hosted by Render and the database by Neon; they hold the data for us. If the form cannot reach the server, nothing is saved and the page says so.</p>
 <h2>Why we collect it</h2>
 <p>To obtain a specialist opinion and a cost estimate for you, and to coordinate your treatment if you decide to travel. Nothing else.</p>
 <h2>Who sees it</h2>
-<p>The hospital or surgeon we approach on your behalf, and our own staff involved in your case. We do not sell your data, and we do not share it with advertisers. If we approach more than one hospital for an opinion, we tell you which ones.</p>
+<p>Our own case team: staff with an administrator or case-handler account can open any case. A hospital or clinic sees the case we assign to it, which means the patient summary, the treatment, the diagnosis, the reports and its own estimate, and it cannot see another hospital's cases. An agent in your country who referred a case sees that it exists and what stage it has reached, without clinical detail, documents or hospital pricing. We do not sell your data, and we do not share it with advertisers. If we approach more than one hospital for an opinion, we tell you which ones.</p>
+<p>Every time someone on our side opens or changes a case, the case desk writes an entry to an audit log with the account, the time and the action.</p>
 <h2>How long we keep it</h2>
-<p>Enquiries that do not proceed are deleted after 12 months. Records of patients who travel are kept for the period required for follow-up, then deleted on request.</p>
-<h2>Your rights</h2>
-<p>You can ask for a copy of what we hold, ask us to correct it, or ask us to delete it. Write to the address on the contact page and we will respond within 30 days.</p>
-<h2>Cookies</h2>
-<p>This site sets no advertising or tracking cookies. The enquiry form opens your own email application and does not store anything on the server.</p>
+<p>We keep a case while we are handling the enquiry, and after that until you ask us to delete it. Nothing deletes records on a timer: when a case closes, the case desk records a review date about two years later so that our team can look at it, and that review is done by a person. Until the record is deleted, it stays. So there is no date by which your record disappears on its own, and you should not wait for one.</p>
+<h2>Asking for a copy, a correction or a deletion</h2>
+<p>You can ask for a copy of what we hold, ask us to correct it, or ask us to delete it. Write to <a href="mailto:sushen6000@gmail.com">sushen6000@gmail.com</a> and include your reference number if you have it, or the name and email address you used. Deleting means the case record and the reports attached to it are removed from our database. We aim to reply within 30 days.</p>
+<h2>Cookies and tracking</h2>
+<p>This site sets no advertising or tracking cookies and runs no analytics script. Two things do reach another server: the fonts come from Google Fonts, so Google receives your IP address when a page opens, and the enquiry form posts what you typed to our case desk. The form does not open your own email application; it saves your enquiry in our database as described above.</p>
 <h2>International transfers</h2>
-<p>Your reports travel from your country to India. That transfer is the point of the service, and we only make it after you send us the records yourself.</p>
+<p>Your reports travel from your country to India, and to the server and database that hold the case. That transfer is the point of the service, and we only make it after you send us the records yourself.</p>
+<p>The short version, at the point where you tick the box, is the <a href="consent.html">consent notice</a>.</p>
 """
     return page("privacy.html", "Privacy policy | AEMEKA Hospitality",
                 "What data we collect from international patients, why, who sees it, how long we keep it and how to have it deleted.",
+                body, "")
+
+
+def consent():
+    body = page_hero("Consent notice",
+                     "What you are agreeing to when you send the enquiry form, in plain words.",
+                     [("index.html", "Home"), ("consent.html", "Consent notice")]) + LEGAL_WRAP % """
+<!-- INTERIM CONTACT: sushen6000@gmail.com is the operator's own address, used here because no address for the site has been approved yet. When one is, replace every occurrence on this page and on privacy.html, and remove this comment. -->
+<p><em>Last updated 1 January 2027. This is the short version. The <a href="privacy.html">privacy policy</a> has the detail.</em></p>
+<h2>What you are agreeing to</h2>
+<p>When you tick the box and send the enquiry form, you agree that AEMEKA Hospitality may use the details you gave us to answer your enquiry: your name, country, email address, phone or WhatsApp number, the treatment you are asking about, when you could travel, and the description of your case. If you attach reports, you agree that we may read them and send them to a hospital or specialist for an opinion.</p>
+<h2>Why we need them</h2>
+<p>Without a name and a way to reach you we cannot reply. Without the treatment and the reports, a specialist cannot say what is possible or what it would cost.</p>
+<h2>Where they are kept</h2>
+<p>Your enquiry is saved as a case on our case desk: a server and a database we run with two hosting providers, Render and Neon. The reports you upload are saved in the same database. The record stays there until you ask us to delete it.</p>
+<h2>Who sees it</h2>
+<p>Our case team, which means staff with an administrator or case-handler account. The hospitals and specialists we approach for your opinion, who see the case we assign to them. If an agent in your country referred your case, that agent sees that the case exists and what stage it has reached, but not your reports or the hospital's pricing. We do not sell your details and we do not share them with advertisers.</p>
+<h2>Withdrawing consent</h2>
+<p>You can withdraw consent at any time. Email <a href="mailto:sushen6000@gmail.com">sushen6000@gmail.com</a> and say that you withdraw it. We stop working the case, and we delete the case record and the reports attached to it. If you would rather we kept the record but stopped contacting you, say that instead and we will do that.</p>
+<h2>If something goes wrong</h2>
+<p>If you think we have handled your details badly, email <a href="mailto:sushen6000@gmail.com">sushen6000@gmail.com</a> with "Complaint" in the subject and tell us what happened. We will look into it and reply. If the complaint is about how a hospital handled the reports we sent it, tell us as well and we will take it up with them.</p>
+"""
+    return page("consent.html", "Consent notice | AEMEKA Hospitality",
+                "What you agree to when you send the AEMEKA enquiry form: what is collected, why, who sees it, how to withdraw consent and how to complain.",
                 body, "")
 
 

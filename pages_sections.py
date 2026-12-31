@@ -246,7 +246,7 @@ def medical_records():
         <li>Nobody else, unless you ask us in writing to share it with someone, such as your own doctor at home</li>
       </ul>
       <h2>How it is kept</h2>
-      <p>Records are held in a private store with access limited to the case team, not on a public link, and not in an open chat group. Access is logged. Files are kept for the period your case and follow-up require, then deleted on request or on the schedule set out in our privacy policy.</p>
+      <p>Records are held in a private store with access limited to the case team, not on a public link, and not in an open chat group. Access is logged. Files are kept for the period your case and follow-up require, then deleted when you ask us to delete them.</p>
       <h2>What the portal will do</h2>
       <p>When it ships, the patient portal will let you upload records yourself, see exactly which hospital has received them, download your discharge summary and imaging, and withdraw consent. Partners will see only the documents relevant to their part of the case, and every view will be logged.</p>
       <h2>What you should do</h2>

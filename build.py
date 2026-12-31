@@ -49,6 +49,7 @@ def main():
     pages["faq.html"] = pages_info.faq()
     pages["contact.html"] = pages_info.contact()
     pages["privacy.html"] = pages_info.privacy()
+    pages["consent.html"] = pages_info.consent()
     pages["terms.html"] = pages_info.terms()
     pages["disclaimer.html"] = pages_info.disclaimer()
     pages["404.html"] = pages_info.not_found()
