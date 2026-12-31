@@ -11,7 +11,23 @@ export async function createCase(data, { actor = null, actorLabel = null, run = 
   // connection and wait forever.
   const retentionDays = Number(await getSetting('retention_days')) || 730;
 
+  const idempotencyKey = data.idempotency_key || null;
   const exec = async (q) => {
+    if (idempotencyKey) {
+      // Serialize requests sharing a key, then return the first committed case.
+      // The transaction lock makes a replay safe even if the original response
+      // was lost after the database commit.
+      await q('select pg_advisory_xact_lock(hashtext($1))', [idempotencyKey]);
+      const existing = await q(
+        `select c.* from cases c
+           join case_events e on e.case_id = c.id
+          where e.kind = 'created' and e.meta->>'idempotency_key' = $1
+          limit 1`,
+        [idempotencyKey],
+      );
+      if (existing.length) return { ...existing[0], idempotencyReplay: true };
+    }
+
     const ref = await nextCaseRef(q);
     const patient = await q(
       `insert into patients (full_name, date_of_birth, sex, nationality, country, city, email, phone, whatsapp, preferred_language)
@@ -43,7 +59,11 @@ export async function createCase(data, { actor = null, actorLabel = null, run = 
       [
         row.id, actor ? actor.id : null, actorLabel || (actor ? actor.email : 'website'),
         `Case ${ref} created from ${data.source || 'website'}.`,
-        JSON.stringify({ kind: data.enquiry_kind || 'patient', consent: data.consent_version || null }),
+        JSON.stringify({
+          kind: data.enquiry_kind || 'patient',
+          consent: data.consent_version || null,
+          ...(idempotencyKey ? { idempotency_key: idempotencyKey } : {}),
+        }),
       ],
     );
     return row;

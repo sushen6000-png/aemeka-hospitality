@@ -106,6 +106,7 @@ publicRouter.post('/intake', multerArray, async (req, res) => {
       travel_window: V.str(body.when, { field: 'when', max: V.LIMITS.window }),
       budget_note: V.str(body.budget, { field: 'budget', max: 300 }),
       message: V.str(body.message, { field: 'message', max: V.LIMITS.message }),
+      idempotency_key: V.str(body.idempotency_key, { field: 'idempotency_key', max: 120 }),
     };
 
     const consent = V.bool(body.consent);
@@ -117,18 +118,21 @@ publicRouter.post('/intake', multerArray, async (req, res) => {
     data.consent_at = new Date();
 
     const row = await createCase(data, { actorLabel: 'website' });
-    if (files.length) {
-      await saveDocuments(row.id, files, { user: null, kind: 'medical_report', uploadedByKind: 'patient' });
+    if (row.idempotencyReplay) {
+      cleanup();
+    } else {
+      if (files.length) {
+        await saveDocuments(row.id, files, { user: null, kind: 'medical_report', uploadedByKind: 'patient' });
+      }
+      await audit(req, 'intake.created', { entity: 'case', entityId: row.id, meta: { kind, files: files.length } });
+      await notifyStaff('case.created', {
+        ref: row.ref,
+        kind,
+        country: data.country,
+        treatment: data.treatment_interest,
+        files: files.length,
+      });
     }
-
-    await audit(req, 'intake.created', { entity: 'case', entityId: row.id, meta: { kind, files: files.length } });
-    await notifyStaff('case.created', {
-      ref: row.ref,
-      kind,
-      country: data.country,
-      treatment: data.treatment_interest,
-      files: files.length,
-    });
 
     return res.status(201).json({
       ok: true,

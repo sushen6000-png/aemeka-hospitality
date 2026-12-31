@@ -103,6 +103,10 @@
       data.append('when', get('when'));
       data.append('message', get('message'));
       data.append('consent', 'yes');
+      var idempotencyKey = (window.crypto && window.crypto.randomUUID)
+        ? window.crypto.randomUUID()
+        : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+      data.append('idempotency_key', idempotencyKey);
 
       var files = document.getElementById('files');
       if (files && files.files) {
@@ -116,10 +120,28 @@
         submit.textContent = 'Sending…';
       }
 
-      fetch(API_BASE + '/api/intake', { method: 'POST', body: data })
-        .then(function (res) {
-          return res.json().then(function (body) { return { ok: res.ok, body: body }; });
-        })
+      var attempt = 0;
+      var sendAttempt = function () {
+        attempt += 1;
+        var controller = new AbortController();
+        var timeout = window.setTimeout(function () { controller.abort(); }, 90000);
+        return fetch(API_BASE + '/api/intake', { method: 'POST', body: data, signal: controller.signal })
+          .then(function (res) {
+            return res.json().then(function (body) { return { ok: res.ok, status: res.status, body: body }; });
+          })
+          .then(function (r) {
+            window.clearTimeout(timeout);
+            if (r.status >= 500 && attempt < 2) return sendAttempt();
+            return r;
+          })
+          .catch(function (err) {
+            window.clearTimeout(timeout);
+            if (attempt < 2) return sendAttempt();
+            throw err;
+          });
+      };
+
+      sendAttempt()
         .then(function (r) {
           if (r.ok && r.body.ok) {
             form.reset();

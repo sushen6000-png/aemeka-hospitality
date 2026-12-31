@@ -61,6 +61,27 @@ test('a patient enquiry is stored as a case, with consent and a reference', asyn
   assert.equal(events[0].kind, 'created');
 });
 
+test('a retried submission with the same key returns the original case', async () => {
+  const body = { ...valid, name: 'Retry Test Patient', email: 'retry-test@example.com', idempotency_key: 'form-test-retry-key-01' };
+  const [first, replay] = await Promise.all([
+    post(body, '203.0.113.21'),
+    post(body, '203.0.113.22'),
+  ]);
+  assert.equal(first.res.status, 201);
+  assert.equal(replay.res.status, 201);
+  assert.equal(replay.json.ref, first.json.ref);
+
+  const { query } = await import('../src/db.js');
+  const rows = await query(
+    `select c.id, p.id as patient_id from cases c join patients p on p.id = c.patient_id
+      where p.email = $1`,
+    [body.email],
+  );
+  assert.equal(rows.length, 1);
+  const events = await query("select meta->>'idempotency_key' as key from case_events where case_id = $1 and kind = 'created'", [rows[0].id]);
+  assert.equal(events[0].key, body.idempotency_key);
+});
+
 test('the same enquiry without consent is refused and stores nothing', async () => {
   const { res, json } = await post({ ...valid, email: 'noconsent@example.com', consent: '' }, '203.0.113.11');
   assert.equal(res.status, 400);
