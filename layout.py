@@ -112,6 +112,14 @@ def contact_block():
             " When one is, add it here as a second line: <br>+91 ... -->" % SITE["email"])
 
 
+def identity_line():
+    """The contact identity in the footer bottom: the email, plus a domain once one is owned."""
+    domain = SITE.get("domain") or ""
+    if domain:
+        return "%s · %s" % (domain, SITE["email"])
+    return SITE["email"]
+
+
 def footer():
     return """
 <footer class="site-footer">
@@ -162,12 +170,12 @@ def footer():
     </div>
     <div class="footer-bottom">
       <p>© %s %s. All rights reserved.</p>
-      <p>%s · %s</p>
+      <p>%s</p>
     </div>
   </div>
 </footer>""" % (SITE["name"],
               contact_block(),
-              SITE["year"], SITE["name"], SITE["domain"], SITE["email"])
+              SITE["year"], SITE["name"], identity_line())
 
 
 def page(path, title, description, body, active="", schema=None):

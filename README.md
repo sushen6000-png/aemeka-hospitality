@@ -74,8 +74,10 @@ before, so nothing is broken in the meantime.
    (`sushen6000@gmail.com`) as an interim; the phone, WhatsApp and domain are still
    unset or placeholders. Fill in a phone only once a business number is approved: the
    footer and the contact page leave the line out while `phone_display` is empty.
-2. **Canonical domain.** `SITE["domain"]` feeds the canonical tags, `sitemap.xml` and
-   `robots.txt`.
+2. **Canonical domain.** `SITE["base_url"]` feeds the canonical tags, `og:url`,
+   `sitemap.xml` and `robots.txt`; it is the GitHub Pages address. `SITE["domain"]` is
+   only the footer identity line and is empty because no domain is owned yet: do not
+   put `aemeka.com` there, it belongs to someone else and is parked for sale.
 3. **Enquiry form.** It composes an email in the visitor's own mail app until the case
    desk is deployed. Set `API_BASE` in `main.js` to the backend origin and it saves the
    enquiry to the database instead, with the reports attached.

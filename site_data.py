@@ -9,7 +9,10 @@ facilitator (India Care Bridge, 2026) and are labelled as such on the site.
 SITE = {
     "name": "AEMEKA Hospitality",
     "tagline": "Global healthcare management",
-    "domain": "aemeka.com",
+    # No domain is owned. Leave this empty: the footer prints the email alone.
+    # Do not put aemeka.com here (registered by someone else and parked for sale)
+    # or the github.io address (canonical tags already use base_url below).
+    "domain": "",
     "base_url": "sushen6000-png.github.io/aemeka-hospitality",
     # The operator's own address, used until a domain mailbox is approved.
     "email": "sushen6000@gmail.com",
